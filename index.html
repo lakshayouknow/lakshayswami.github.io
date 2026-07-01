@@ -1,22 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Lakshay Swami - Computer Science Student & Data Analysis Enthusiast Portfolio">
-  <title>Lakshay Swami | Portfolio</title>
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshay Swami | 4D Scroll Experience</title>
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="intro.css">
+
+ 
 </head>
 <body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
   <!-- Theme Toggle -->
-  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
     <i class="fas fa-moon"></i>
     <i class="fas fa-sun"></i>
   </button>
@@ -26,20 +34,19 @@
     <i class="fas fa-arrow-up"></i>
   </button>
 
-  <header class="header">
-    <div class="nav container">
-      <div class="logo">
+  <!-- ============================================================
+  HEADER
+  ============================================================ -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#home" class="logo">
         <h1>LS</h1>
         <span class="logo-text">Lakshay Swami</span>
-      </div>
-      
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle mobile menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
       </button>
-      
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#education" class="nav-link">Education</a>
@@ -50,77 +57,92 @@
     </div>
   </header>
 
+  <!-- ============================================================
+  HERO
+  ============================================================ -->
   <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="hero-text">
+
+    <!-- Starfield -->
+    <div class="starfield" id="starfield"></div>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Parallax layers -->
+    <div class="parallax-layer layer-bg-shape" data-speed="0.04"></div>
+    <div class="parallax-layer layer-mid-shape" data-speed="0.10"></div>
+    <div class="parallax-layer layer-fore-shape" data-speed="0.18"></div>
+    <div class="parallax-layer layer-ring" data-speed="0.06"></div>
+
+    <div class="container hero-content">
+      <div class="hero-text" data-parallax-speed="0.06">
         <h3 class="hero-subtitle">Hello, I'm</h3>
         <h1 class="hero-title">Lakshay Swami</h1>
         <div class="typewriter">
-          <h2 class="hero-role">Computer Science Student</h2>
+          <h2 class="hero-role" id="typedRole"></h2>
         </div>
-        <p class="hero-description">
-          A student with a strong passion for coding, problem-solving, and building real-life, impactful projects. I have a keen interest in data analysis, where I enjoy transforming raw data into meaningful insights. Alongside technology, I believe in continuous self-growth and mindfulness, which is why I enjoy reading spiritual books. I am also a sports enthusiast and love playing basketball, as it helps me stay disciplined, focused, and team-oriented. Driven by curiosity and a learning mindset, I am always eager to explore new technologies and improve my skills.
+        <p class="hero-description" data-parallax-speed="0.10">
+          A student with a strong passion for coding, problem-solving, and building real-life, impactful projects.
+          I have a keen interest in data analysis, where I enjoy transforming raw data into meaningful insights.
+          Driven by curiosity and a learning mindset, I am always eager to explore new technologies.
         </p>
         <div class="hero-buttons">
-          <a href="#contact" class="btn btn-primary">Get in Touch</a>
-          <a href="#projects" class="btn btn-secondary">View Projects</a>
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Get in Touch</a>
+          <a href="#projects" class="btn btn-secondary"><i class="fas fa-code"></i> View Projects</a>
         </div>
       </div>
-      
-      <div class="hero-image">
-        <div class="image-wrapper">
+
+      <div class="hero-image" data-parallax-speed="0.04">
+        <div class="image-wrapper" id="imageWrapper">
+          <div class="orbital-ring orbital-ring-1"></div>
+          <div class="orbital-ring orbital-ring-2"></div>
           <div class="floating-shape shape-1"></div>
           <div class="floating-shape shape-2"></div>
           <div class="floating-shape shape-3"></div>
-          <div class="profile-image">
-            <img src="mypic.jpeg" alt="Lakshay Swami">
+          <div class="profile-card" id="profileCard">
+            <img src="mypic.jpeg" alt="Lakshay Swami" />
           </div>
         </div>
-      </div>
-    </div>
-    
-    <div class="scroll-indicator">
-      <span>Scroll</span>
-      <div class="mouse">
-        <div class="wheel"></div>
       </div>
     </div>
   </section>
 
+  <!-- ============================================================
+  ABOUT
+  ============================================================ -->
   <section class="about" id="about">
     <div class="container">
-      <h2 class="section-title">About Me</h2>
+      <h2 class="section-title reveal">About Me</h2>
       <div class="about-content">
-        <div class="about-text">
+        <div class="about-text reveal-left">
           <p>
-            I'm a passionate Computer Science student with a strong interest in data analysis, 
-            machine learning, and full-stack development. I enjoy solving complex problems and 
+            I'm a passionate Computer Science student with a strong interest in data analysis,
+            machine learning, and full-stack development. I enjoy solving complex problems and
             building applications that make a difference.
           </p>
           <div class="skills">
-            <h3>Skills & Technologies</h3>
+            <h3>Skills &amp; Technologies</h3>
             <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">MongoDB</span>
-              <span class="skill-tag">Java/Kotlin</span>
-              <span class="skill-tag">Data Analysis</span>
-              <span class="skill-tag">Machine Learning</span>
-              <span class="skill-tag">Data Structure and Algorithms</span>
-              <span class="skill-tag">C programming</span>
-              <span class="skill-tag">C++</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">NUMPY</span>
-              <span class="skill-tag">PANDAS</span>
+              <span class="skill-tag"><span>Python</span></span>
+              <span class="skill-tag"><span>JavaScript</span></span>
+              <span class="skill-tag"><span>React</span></span>
+              <span class="skill-tag"><span>Node.js</span></span>
+              <span class="skill-tag"><span>MongoDB</span></span>
+              <span class="skill-tag"><span>Java/Kotlin</span></span>
+              <span class="skill-tag"><span>Data Analysis</span></span>
+              <span class="skill-tag"><span>ML</span></span>
+              <span class="skill-tag"><span>DSA</span></span>
+              <span class="skill-tag"><span>C</span></span>
+              <span class="skill-tag"><span>C++</span></span>
+              <span class="skill-tag"><span>SQL</span></span>
+              <span class="skill-tag"><span>NumPy</span></span>
+              <span class="skill-tag"><span>Pandas</span></span>
             </div>
           </div>
         </div>
-        <div class="about-stats">
+        <div class="about-stats reveal-right">
           <div class="stat">
             <div class="stat-number" data-count="3">0+</div>
-            <div class="stat-label">Projects Completed</div>
+            <div class="stat-label">Projects</div>
           </div>
           <div class="stat">
             <div class="stat-number" data-count="2">0</div>
@@ -135,252 +157,312 @@
     </div>
   </section>
 
-  <!-- EDUCATION SECTION -->
+  <!-- ============================================================
+  EDUCATION
+  ============================================================ -->
   <section class="education" id="education">
     <div class="container">
-      <h2 class="section-title">Education</h2>
+      <h2 class="section-title reveal">Education</h2>
       <div class="education-timeline">
-        
-        <div class="education-item">
+        <div class="education-item reveal">
           <div class="education-content">
             <div class="education-header">
               <div class="education-degree">
-                <h3>Bachelor of Technology in Computer Science</h3>
-                <span class="education-institution">B K BIRLA INSTITUTE OF ENGINEERING AND TECHNOLOGY</span>
+                <h3>B.Tech in Computer Science</h3>
+                <span class="education-institution">BKBIET, Pilani</span>
               </div>
               <div class="education-period">
-                <span class="duration">2023 - 2027</span>
-                <span class="location">PILANI , RAJASTHAN</span>
+                <span class="duration">2023 – 2027</span>
+                <span class="location">Pilani, Rajasthan</span>
               </div>
             </div>
-            
             <div class="education-details">
-              <p class="education-description">
-                Currently pursuing B.Tech in Computer Science with focus on Software Development, 
-                Data Structures, Algorithms, and Database Management Systems.
-              </p>
-              
+              <p class="education-description">Focus on Software Development, Data Structures, Algorithms, DBMS.</p>
               <div class="education-highlights">
-                <h4>Academic Highlights</h4>
+                <h4>Highlights</h4>
                 <ul class="highlight-list">
-                  
-                  <li>Specialization in Data Science & Machine Learning</li>
-                  <li>Relevant Coursework: OOP, DBMS, OS, Computer Networks</li>
-                  <li>Member of Coding Club & Tech Society</li>
+                  <li>Specialization: Data Science &amp; ML</li>
+                  <li>Coursework: OOP, DBMS, OS, CN</li>
+                  <li>Member of Coding Club</li>
                 </ul>
               </div>
-              
               <div class="education-achievements">
                 <h4>Achievements</h4>
                 <div class="achievement-tags">
                   <span class="achievement-tag">Dean's List 2023</span>
                   <span class="achievement-tag">Hackathon Winner</span>
-                  <span class="achievement-tag">Research Paper Published</span>
+                  <span class="achievement-tag">Paper Published</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        
-        <div class="education-item">
+        <div class="education-item reveal">
           <div class="education-content">
             <div class="education-header">
               <div class="education-degree">
                 <h3>Class XII (Senior Secondary)</h3>
-                <span class="education-institution">SD SENIOR SECONDARY SCHOOL (CBSE)</span>
+                <span class="education-institution">SD Senior Secondary School (CBSE)</span>
               </div>
               <div class="education-period">
                 <span class="duration">2021</span>
-                <span class="location">KAKRALA , KANINA , HARYANA </span>
+                <span class="location">Kakrala, Haryana</span>
               </div>
             </div>
-            
             <div class="education-details">
-              <p class="education-description">
-                Completed Senior Secondary Education with Physics, Chemistry, Mathematics, 
-                and Computer Science as main subjects.
-              </p>
-              
+              <p class="education-description">PCM with Computer Science.</p>
               <div class="education-highlights">
-                <h4>Academic Performance</h4>
+                <h4>Performance</h4>
                 <ul class="highlight-list">
                   <li>Percentage: 80%</li>
-                  <li>Computer Science: 85%</li>
+                  <li>CS: 85%</li>
                   <li>Mathematics: 90%</li>
-                  
                 </ul>
               </div>
             </div>
           </div>
         </div>
-        
-        <div class="education-item">
+        <div class="education-item reveal">
           <div class="education-content">
             <div class="education-header">
               <div class="education-degree">
                 <h3>Class X (Secondary)</h3>
-                <span class="education-institution">SD SENIOR SECONDARY SCHOOL (CBSE)</span>
+                <span class="education-institution">SD Senior Secondary School (CBSE)</span>
               </div>
               <div class="education-period">
                 <span class="duration">2019</span>
-                <span class="location">KAKRALA , KANINA , HARYANA</span>
+                <span class="location">Kakrala, Haryana</span>
               </div>
             </div>
-            
             <div class="education-details">
-              <p class="education-description">
-                Completed Secondary Education with strong foundation in Science and Mathematics.
-              </p>
-              
+              <p class="education-description">Strong foundation in Science &amp; Mathematics.</p>
               <div class="education-highlights">
-                <h4>Academic Performance</h4>
+                <h4>Performance</h4>
                 <ul class="highlight-list">
                   <li>Percentage: 80%</li>
-                  <li>Science & Mathematics: 95%</li>
-                  <li>Participated in Science Exhibition</li>
-                  <li>Member of School Computer Club</li>
+                  <li>Science &amp; Math: 95%</li>
+                  <li>Science Exhibition Participant</li>
                 </ul>
               </div>
             </div>
           </div>
         </div>
-        
       </div>
     </div>
   </section>
 
+  <!-- ============================================================
+  EXPERIENCE
+  ============================================================ -->
   <section class="experience" id="experience">
     <div class="container">
-      <h2 class="section-title">Experience</h2>
+      <h2 class="section-title reveal">Experience</h2>
       <div class="timeline">
-
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-date">2025</div>
           <div class="glass-card">
             <div class="card-header">
               <h3>Android Developer Intern</h3>
-              <span class="company">Excel Tech Computer</span>
+              <div class="company">Excel Tech Computer</div>
               <span class="duration">2 Months</span>
             </div>
             <ul class="card-list">
-              <li>Built Android applications using Java/Kotlin following MVVM architecture</li>
-              <li>Integrated RESTful APIs and Firebase services for backend functionality</li>
-              <li>Designed modern and responsive UI using Material Design guidelines</li>
-              <li>Collaborated with team members using Git for version control</li>
+              <li>Built Android apps using Java/Kotlin, MVVM architecture</li>
+              <li>Integrated REST APIs &amp; Firebase</li>
+              <li>Designed responsive UI with Material Design</li>
+              <li>Collaborated via Git</li>
             </ul>
           </div>
         </div>
-
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-date">2025</div>
           <div class="glass-card">
             <div class="card-header">
               <h3>Python Programming Intern</h3>
-              <span class="company">Vaishnav Technologies</span>
+              <div class="company">Vaishnav Technologies</div>
               <span class="duration">Internship</span>
             </div>
             <ul class="card-list">
-              <li>Worked with core Python concepts including data structures and file handling</li>
-              <li>Developed Python scripts for automation and problem-solving</li>
-              <li>Performed basic data analysis and data processing using Python libraries</li>
-              <li>Improved code efficiency through debugging and optimization</li>
+              <li>Worked on core Python (data structures, file handling)</li>
+              <li>Developed automation scripts</li>
+              <li>Performed data analysis using Python libraries</li>
+              <li>Optimized code for efficiency</li>
             </ul>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
+  <!-- ============================================================
+  PROJECTS
+  ============================================================ -->
   <section class="projects" id="projects">
     <div class="container">
-      <h2 class="section-title">Projects</h2>
+      <h2 class="section-title reveal">Projects</h2>
       <div class="project-grid">
-        <div class="project-card">
-          <div class="project-icon">
-            <i class="fas fa-shopping-cart"></i>
-          </div>
-          <h3>E-Commerce Website</h3>
-          <p>Full-stack platform with user authentication, payment integration, and order management system.</p>
+        <div class="project-card reveal-scale" data-modal="modal1">
+          <div class="project-icon"><i class="fas fa-robot"></i></div>
+          <h3>ProfitIQ – AI Dashboard</h3>
+          <p>AI-powered analytics dashboard that transforms raw Excel/CSV files into insights.</p>
           <div class="project-tech">
-            <span>React</span>
-            <span>Node.js</span>
-            <span>MongoDB</span>
+            <span>Python</span><span>AI</span><span>Data Viz</span>
           </div>
+          <button class="btn-expand" data-modal="modal1">View Details</button>
         </div>
-
-        <div class="project-card">
-          <div class="project-icon">
-            <i class="fas fa-robot"></i>
-          </div>
-          <h3>AI Chatbot</h3>
-          <p>NLP-powered chatbot using transformer models for automated customer support and interactions.</p>
+        <div class="project-card reveal-scale" data-modal="modal2">
+          <div class="project-icon"><i class="fas fa-users"></i></div>
+          <h3>Customer Segmentation</h3>
+          <p>RFM analysis &amp; K-Means clustering for customer segmentation with Power BI dashboard.</p>
           <div class="project-tech">
-            <span>Python</span>
-            <span>NLP</span>
-            <span>Flask</span>
+            <span>Python</span><span>SQL</span><span>Power BI</span>
           </div>
+          <button class="btn-expand" data-modal="modal2">View Details</button>
         </div>
-
-        <div class="project-card">
-          <div class="project-icon">
-            <i class="fas fa-microphone"></i>
-          </div>
-          <h3>Voice Assistant</h3>
-          <p>Voice-controlled assistant with speech-to-text, text-to-speech, and multiple service integrations.</p>
+        <div class="project-card reveal-scale" data-modal="modal3">
+          <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Sales Performance Dashboard</h3>
+          <p>Interactive Excel dashboard with pivot tables, slicers, and conditional formatting.</p>
           <div class="project-tech">
-            <span>Python</span>
-            <span>Speech APIs</span>
-            <span>FastAPI</span>
+            <span>Excel</span><span>Pivot Tables</span><span>BI</span>
           </div>
+          <button class="btn-expand" data-modal="modal3">View Details</button>
+        </div>
+        <div class="project-card reveal-scale" data-modal="modal4">
+          <div class="project-icon"><i class="fas fa-microphone"></i></div>
+          <h3>Voice-Based AI Agent</h3>
+          <p>Automation voice assistant integrating n8n workflows and AI responses.</p>
+          <div class="project-tech">
+            <span>n8n</span><span>Python</span><span>APIs</span>
+          </div>
+          <button class="btn-expand" data-modal="modal4">View Details</button>
+        </div>
+        <div class="project-card reveal-scale" data-modal="modal5">
+          <div class="project-icon"><i class="fas fa-comments"></i></div>
+          <h3>AI Chatbot Automation</h3>
+          <p>AI-powered chatbot with n8n, OpenAI API, and webhooks for business logic.</p>
+          <div class="project-tech">
+            <span>n8n</span><span>OpenAI</span><span>Webhooks</span>
+          </div>
+          <button class="btn-expand" data-modal="modal5">View Details</button>
+        </div>
+        <div class="project-card reveal-scale" data-modal="modal6">
+          <div class="project-icon"><i class="fas fa-globe"></i></div>
+          <h3>Full Stack Website</h3>
+          <p>Responsive business website for Excel Tech Computer with frontend &amp; backend.</p>
+          <div class="project-tech">
+            <span>HTML/CSS</span><span>PHP</span><span>MySQL</span>
+          </div>
+          <button class="btn-expand" data-modal="modal6">View Details</button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============================================================
+  MODALS
+  ============================================================ -->
+  <div class="modal-overlay" id="modal1">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modal1">&times;</button>
+      <h3>ProfitIQ – AI-Powered Dashboard</h3>
+      <p>This project leverages AI to automatically clean, profile, and visualize data from CSV/Excel files. It includes outlier detection, correlation heatmaps, and a voice-enabled AI chat assistant for instant data queries.</p>
+      <div class="modal-tech">
+        <span>Python</span><span>AI</span><span>Data Visualization</span><span>UX Design</span>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal2">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modal2">&times;</button>
+      <h3>Customer Segmentation</h3>
+      <p>Performed data cleaning, EDA, and RFM analysis using SQL and Python. Applied K-Means clustering to segment customers and built an interactive Power BI dashboard to identify loyal, high-value, and churn-risk customers.</p>
+      <div class="modal-tech">
+        <span>Python</span><span>SQL</span><span>Power BI</span><span>Scikit-learn</span>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal3">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modal3">&times;</button>
+      <h3>Sales Performance Dashboard</h3>
+      <p>Designed an interactive Excel dashboard with pivot tables, charts, slicers, and conditional formatting to track KPIs, product performance, and regional sales for data-driven decisions.</p>
+      <div class="modal-tech">
+        <span>Excel</span><span>Pivot Tables</span><span>Data Analysis</span><span>BI</span>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal4">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modal4">&times;</button>
+      <h3>Voice-Based AI Agent</h3>
+      <p>Developed an automation-based voice assistant by integrating custom workflows and intelligent AI responses using n8n automation tools and APIs.</p>
+      <div class="modal-tech">
+        <span>n8n</span><span>Python</span><span>APIs</span>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal5">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modal5">&times;</button>
+      <h3>AI Chatbot Automation</h3>
+      <p>Built an AI-powered chatbot automation system with n8n, OpenAI API, and webhooks for seamless automated communication and business logic handling.</p>
+      <div class="modal-tech">
+        <span>n8n</span><span>OpenAI API</span><span>JSON</span><span>Webhooks</span>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal6">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modal6">&times;</button>
+      <h3>Full Stack Website for Excel Tech Computer</h3>
+      <p>Designed and developed a highly responsive business website, managing both frontend UI and backend functionality using HTML/CSS, PHP, and MySQL.</p>
+      <div class="modal-tech">
+        <span>HTML/CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+  FOOTER / CONTACT
+  ============================================================ -->
   <footer class="footer" id="contact">
     <div class="container">
       <div class="footer-content">
-        <div class="footer-info">
+        <div class="footer-info reveal">
           <h3>Lakshay Swami</h3>
           <p>Let's build something amazing together! 🚀</p>
         </div>
-        
-        <div class="contact-form">
+
+        <div class="contact-form reveal">
           <h3>Send me a message</h3>
           <form id="contactForm">
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
             <textarea placeholder="Your Message" rows="4" required></textarea>
-            <button type="submit" class="btn btn-primary">Send Message</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
           </form>
         </div>
-        
-        <div class="social-links">
+
+        <div class="social-links reveal">
           <h3>Connect with me</h3>
           <div class="social-icons">
-            <a href="https://github.com" target="_blank" class="social-icon">
-              <i class="fab fa-github"></i>
-            </a>
-            <a href="https://linkedin.com" target="_blank" class="social-icon">
-              <i class="fab fa-linkedin"></i>
-            </a>
-            <a href="mailto:swamilakshay464@gmail.com" class="social-icon">
-              <i class="fas fa-envelope"></i>
-            </a>
-            <a href="#" class="social-icon">
-              <i class="fab fa-twitter"></i>
-            </a>
+            <a href="https://github.com" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com" target="_blank" class="social-icon"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:swamilakshay464@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
           </div>
         </div>
       </div>
-      
+
       <div class="footer-bottom">
         <small>© <span id="currentYear"></span> Lakshay Swami. All rights reserved.</small>
       </div>
     </div>
   </footer>
-
-  <script src="intro.js"></script>
+<script src="intro.js"></script>
+ 
 </body>
 </html>
